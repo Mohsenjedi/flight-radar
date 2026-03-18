@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuomiRadar | Live Finland Flight Tracking</title>
+    <meta name="description" content="Premium real-time flight tracking application for Finland using OpenSky Network API.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✈️</span>
+                <h1>Suomi<span>Radar</span></h1>
+            </div>
+            <div class="search-box glass">
+                <input type="text" id="flight-search" placeholder="Search by callsign (e.g. FIN123)">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="stats glass">
+                <div class="stat-item">
+                    <span class="label">Flights over Finland</span>
+                    <span id="flight-count" class="value">0</span>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <button id="refresh-btn" class="glass-btn" title="Refresh Now">↻</button>
+                <span id="update-status" class="dot pulse"></span>
+                <span id="last-update">Connecting...</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="map"></div>
+            
+            <aside id="flights-list" class="glass">
+                <h3>Live Traffic</h3>
+                <div class="list-container" id="flight-list-items">
+                    <div class="placeholder">Fetching live data...</div>
+                </div>
+            </aside>
+
+            <aside id="details-panel" class="glass hidden">
+                <button id="close-panel" class="close-btn">&times;</button>
+                <div class="panel-content">
+                    <div class="flight-header">
+                        <div class="callsign-large" id="p-callsign">FIN123</div>
+                        <div class="icao" id="p-icao">4B1234</div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Origin Country</span>
+                            <span class="value" id="p-origin">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Altitude</span>
+                            <span class="value" id="p-altitude">0 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Velocity</span>
+                            <span class="value" id="p-velocity">0 km/h</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Heading</span>
+                            <span class="value" id="p-heading">0°</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Vertical Rate</span>
+                            <span class="value" id="p-vrate">0 m/s</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Longitude</span>
+                            <span class="value" id="p-lon">0.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Latitude</span>
+                            <span class="value" id="p-lat">0.0</span>
+                        </div>
+                    </div>
+
+                    <div class="status-badge" id="p-on-ground">Airborne</div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="glass">
+            <p>Data provided via FlightRadar24 Live Feed • Finland Region</p>
+            <button id="demo-mode" class="glass-btn small">Try Demo Mode</button>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
